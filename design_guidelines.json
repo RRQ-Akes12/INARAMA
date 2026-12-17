@@ -1,0 +1,310 @@
+{
+  "project_name": "INARAMA - Informasi Pengaduan Masyarakat Sabu Raijua",
+  "app_type": "hybrid_fullstack",
+  "locale": "id-ID",
+  "design_archetype": "Swiss & High-Contrast meets Institutional Civic Authority (Navy & White Modern Bootstrap 5 aesthetic)",
+  "instructions_to_main_agent": [
+    "Recreate the clean, crisp Bootstrap 5 institutional aesthetic using React 19 + Tailwind v4 + base-ui shadcn + recharts + lucide-react. Do NOT install react-bootstrap.",
+    "Use deep Indonesian government Navy (#0F2544 / #183B6B) with crisp white (#FFFFFF), slate surfaces (#F8FAFC, #F1F5F9), and subtle borders (#E2E8F0) to evoke trust, order, and municipal authority for Kabupaten Sabu Raijua, NTT.",
+    "Provide dual-role experience: 'Admin Pengelola' (Full system, OPD management, WhatsApp inbox, dispatch/distribute to OPD, activity logs) and 'Petugas OPD' (OPD Dashboard, complaints assigned to their department, tindak lanjut update, progress notes).",
+    "Include a dynamic Role Switcher / Demo quick-login in both header/login for seamless evaluation.",
+    "Include realistic Indonesian civic complaint data for Kabupaten Sabu Raijua across 7 categories: Infrastruktur/Jalan, Pendidikan, Kesehatan, Air Bersih, Pelayanan Publik, Lingkungan, Lainnya. With statuses: Baru, Ditugaskan, Dalam Proses, Selesai, Ditolak.",
+    "Include WhatsApp Business Cloud API Inbox + Interactive Webhook Simulation Dialog where admin can simulate incoming citizen WA messages (with phone number, sender name, photo attachment, and category detection).",
+    "Support full Indonesian date and number formatting (e.g. '12 Des 2026, 14:30 WITA', 'Rp', '1.240 Pengaduan'). Sabu Raijua is in WITA timezone (UTC+8).",
+    "All interactive elements and tables MUST have explicit data-testid attributes for testing."
+  ],
+  "entry_surfaces": {
+    "/login": "split branded login — left institutional navy showcase panel with Sabu Raijua civic badge and WhatsApp webhook metrics, right crisp white auth card with role presets (Admin Pengelola & Petugas OPD) + email/password form",
+    "/": "admin command center — top civic appbar with search & notification counter, left modern collapsible navy sidebar, hero KPI metric card row (Total, Baru, Diproses, Selesai, % Efisiensi), analytical charts grid, and live citizen complaints data table with status filters",
+    "/opd/dashboard": "opd specific command center — departmental banner, filtered assigned complaints queue, quick tindak lanjut action drawer, and progress resolution chart"
+  },
+  "typography": {
+    "font_family_heading": "Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif",
+    "font_family_body": "Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif",
+    "font_family_mono": "IBM Plex Mono, monospace",
+    "css_import_statement": "@import \"@fontsource-variable/plus-jakarta-sans\";\n@import \"@fontsource/ibm-plex-mono\";",
+    "scale_px": {
+      "display": 48,
+      "h1": 36,
+      "h2": 28,
+      "h3": 20,
+      "h4": 18,
+      "body": 15,
+      "caption": 13
+    },
+    "letter_spacing": {
+      "heading": "tracking-tight",
+      "body": "tracking-normal",
+      "overline": "tracking-wider uppercase"
+    }
+  },
+  "colors": {
+    "palette": {
+      "gov_navy_dark": "#0A192F",
+      "gov_navy_primary": "#0F2544",
+      "gov_navy_light": "#1B3B6F",
+      "gov_navy_accent": "#2563EB",
+      "gov_gold_accent": "#D97706",
+      "wa_green": "#22C55E",
+      "wa_green_dark": "#16A34A",
+      "status_baru_blue": "#0284C7",
+      "status_ditugaskan_purple": "#7C3AED",
+      "status_proses_amber": "#D97706",
+      "status_selesai_emerald": "#059669",
+      "status_ditolak_rose": "#DC2626"
+    },
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#F8FAFC",
+        "on_bg": "#0F172A",
+        "on_bg_muted": "#64748B",
+        "roles": {
+          "link": "#1D4ED8",
+          "error": "#B91C1C",
+          "success": "#047857"
+        }
+      },
+      {
+        "name": "panel",
+        "kind": "solid",
+        "bg": "#FFFFFF",
+        "on_bg": "#0F172A",
+        "on_bg_muted": "#64748B",
+        "roles": {
+          "link": "#1D4ED8",
+          "error": "#B91C1C",
+          "success": "#047857"
+        }
+      },
+      {
+        "name": "sidebar_navy",
+        "kind": "solid",
+        "bg": "#0F2544",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "active_indicator": "#38BDF8",
+          "hover_bg": "#1B3B6F"
+        }
+      },
+      {
+        "name": "header_glass",
+        "kind": "glass",
+        "contrast_against": "#FFFFFF",
+        "guarantee": "backdrop-blur-md bg-white/90 border-b border-slate-200/80",
+        "on_bg": "#0F172A",
+        "on_bg_muted": "#64748B",
+        "roles": {
+          "link": "#1D4ED8"
+        }
+      },
+      {
+        "name": "auth_left_hero",
+        "kind": "image",
+        "contrast_against": "#0A192F",
+        "guarantee": "bg-gradient-to-br from-[#0F2544]/95 via-[#0A192F]/90 to-[#1B3B6F]/85 text-white",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#E2E8F0",
+        "roles": {
+          "badge_bg": "#1E3A8A",
+          "badge_text": "#93C5FD"
+        }
+      },
+      {
+        "name": "badge_baru",
+        "kind": "solid",
+        "bg": "#E0F2FE",
+        "on_bg": "#0369A1",
+        "on_bg_muted": "#0284C7"
+      },
+      {
+        "name": "badge_ditugaskan",
+        "kind": "solid",
+        "bg": "#EDE9FE",
+        "on_bg": "#5B21B6",
+        "on_bg_muted": "#7C3AED"
+      },
+      {
+        "name": "badge_proses",
+        "kind": "solid",
+        "bg": "#FEF3C7",
+        "on_bg": "#92400E",
+        "on_bg_muted": "#B45309"
+      },
+      {
+        "name": "badge_selesai",
+        "kind": "solid",
+        "bg": "#D1FAE5",
+        "on_bg": "#065F46",
+        "on_bg_muted": "#047857"
+      },
+      {
+        "name": "badge_ditolak",
+        "kind": "solid",
+        "bg": "#FFE4E6",
+        "on_bg": "#9F1239",
+        "on_bg_muted": "#BE123C"
+      },
+      {
+        "name": "wa_inbox_bubble_user",
+        "kind": "solid",
+        "bg": "#FFFFFF",
+        "on_bg": "#1E293B",
+        "on_bg_muted": "#64748B"
+      },
+      {
+        "name": "wa_inbox_bubble_system",
+        "kind": "solid",
+        "bg": "#DCF8C6",
+        "on_bg": "#064E3B",
+        "on_bg_muted": "#047857"
+      }
+    ],
+    "accent": "#0F2544",
+    "on_accent": "#FFFFFF"
+  },
+  "layout_and_navigation": {
+    "structure": "Modern Admin Dashboard Layout with Fixed Left Sidebar (260px desktop, collapsible to icon or mobile Sheet), Sticky Top Header with Breadcrumbs, Live Notification Popover, WhatsApp Quick Simulator Button, Role Switcher Badge, and Main Content Area with generous padding (p-6 to p-8).",
+    "sidebar_items_admin": [
+      { "id": "dashboard", "label": "Dashboard Utama", "icon": "LayoutDashboard", "path": "/" },
+      { "id": "pengaduan", "label": "Semua Pengaduan", "icon": "FileText", "path": "/pengaduan", "badge": "Baru" },
+      { "id": "opd", "label": "Kelola OPD", "icon": "Building2", "path": "/opd" },
+      { "id": "whatsapp", "label": "Pesan WhatsApp (API)", "icon": "MessageSquare", "path": "/whatsapp", "badge": "Live" },
+      { "id": "aktivitas", "label": "Log Aktivitas", "icon": "History", "path": "/aktivitas" },
+      { "id": "laporan", "label": "Laporan & Statistik", "icon": "BarChart3", "path": "/laporan" }
+    ],
+    "sidebar_items_opd": [
+      { "id": "opd_dashboard", "label": "Dashboard OPD", "icon": "LayoutDashboard", "path": "/" },
+      { "id": "opd_pengaduan", "label": "Pengaduan Ditugaskan", "icon": "ClipboardList", "path": "/pengaduan-opd", "badge": "Tugas" },
+      { "id": "opd_riwayat", "label": "Riwayat Tindak Lanjut", "icon": "CheckCircle2", "path": "/riwayat-opd" }
+    ],
+    "topbar_features": [
+      "Logo INARAMA + Lambang Daerah Sabu Raijua / Simbol Pemda",
+      "Badge 'Kabupaten Sabu Raijua, Nusa Tenggara Timur'",
+      "Tombol Simulasi WA (+ Modal Kirim Pesan Cepat)",
+      "Role Switcher Toggle (Admin Pengelola <-> Dinas PUPR / Dinas Kesehatan / Dinas Pendidikan)",
+      "Pusat Notifikasi (Pop-up riwayat aduan masuk terbaru)",
+      "User Profile Menu (Ganti Role, Pengaturan Akun, Keluar)"
+    ]
+  },
+  "components_and_features": {
+    "stat_cards_kpi": {
+      "description": "5 Metric Cards styled with Bootstrap card borders and crisp typography: Total Pengaduan, Aduan Baru (Pending Disposisi), Dalam Proses, Selesai (Tuntas), % Tingkat Penyelesaian + SLA Rata-rata Tindak Lanjut (24.8 Jam).",
+      "card_style": "bg-white border border-slate-200 shadow-sm rounded-lg p-5 hover:border-slate-300 transition-colors"
+    },
+    "charts_section": {
+      "engine": "recharts (pre-installed)",
+      "items": [
+        {
+          "title": "Tren Pengaduan Harian (14 Hari Terakhir)",
+          "type": "AreaChart or BarChart",
+          "description": "Visualizes daily incoming complaints from WhatsApp and web simulator",
+          "colors": ["#0F2544", "#38BDF8"]
+        },
+        {
+          "title": "Pengaduan per Kategori Layanan",
+          "type": "BarChart (Horizontal)",
+          "description": "Infrastruktur/Jalan, Air Bersih, Kesehatan, Pendidikan, Pelayanan Publik, Lingkungan, Lainnya",
+          "colors": ["#1B3B6F"]
+        },
+        {
+          "title": "Distribusi Status Pengaduan",
+          "type": "PieChart / DonutChart",
+          "description": "Baru, Ditugaskan, Dalam Proses, Selesai, Ditolak",
+          "colors": ["#0284C7", "#7C3AED", "#D97706", "#059669", "#DC2626"]
+        }
+      ]
+    },
+    "complaints_management_table": {
+      "features": [
+        "Filter Tabs: Semua, Baru (Perlu Disposisi), Ditugaskan, Diproses, Selesai, Ditolak",
+        "Search bar: Cari nomor tiket (e.g. ADU-2026-0891), nama pelapor, nomor WhatsApp, atau lokasi kecamatan/desa",
+        "Filter dropdown: Kategori, OPD Tujuan, Rentang Tanggal",
+        "Table columns: No. Tiket, Waktu Masuk, Pelapor & WA, Kategori, Ringkasan Aduan, OPD Ditugaskan, Status Badge, Aksi (Detail, Disposisi, Update)",
+        "Pagination with records counter and rows-per-page selector",
+        "Export CSV / Print Ringkasan Rekapitulasi"
+      ]
+    },
+    "complaint_detail_modal": {
+      "features": [
+        "Header with Tiket ID, Tanggal, and Status Badge",
+        "Citizen Info card: Nama, Nomor WhatsApp, Kecamatan (Sabu Barat, Sabu Tengah, Sabu Timur, Raijua, Hawu Mehara, Liae), Titik Lokasi",
+        "Complaint Description & Photo/Media Gallery (with zoom modal / preview)",
+        "Admin Action Panel: Disposisi ke OPD (Select OPD dropdown + Catatan Instruksi Disposisi + Prioritas Rendah/Sedang/Tinggi/Darurat)",
+        "OPD Action Panel (Tindak Lanjut): Update Status, Upload Bukti Foto Penanganan, Input Catatan Tindak Lanjut, Estimasi Selesai",
+        "Visual Timeline / Riwayat Status: 'Diterima via WhatsApp' -> 'Disposisi ke Dinas PUPR' -> 'Petugas Meninjau Lokasi' -> 'Pengerjaan Selesai'"
+      ]
+    },
+    "opd_management_crud": {
+      "features": [
+        "Tabel OPD: Kode OPD, Nama Instansi (Dinas PUPR, Dinkes, Disdik, Perumda Air Minum Tirta Raijua, DLH, Dukcapil, Satpol PP, dll), Pejabat Penanggung Jawab, No. Kontak / WhatsApp Resmi, Total Aduan Diterima, Aduan Selesai, % Kinerja",
+        "Modal Tambah / Edit OPD: Form validasi Bootstrap style (Nama, Kode, Email, WhatsApp, Kategori Tanggung Jawab, Status Aktif)",
+        "Status toggle switch & Delete confirmation dialog"
+      ]
+    },
+    "whatsapp_inbox_and_simulation": {
+      "features": [
+        "Split WhatsApp Inbox view: Left contact list with last message timestamp + unread indicator, Right chat thread with incoming citizen messages and automated INARAMA bot responses (Auto-reply Tiket Registrasi, Status Notification)",
+        "Tombol 'Simulasi Pesan WhatsApp Masuk' modal: Test sending a simulated complaint with Sender Name, Phone Number (+62 812-xxxx-xxxx), Kategori, Lokasi Kecamatan, Deskripsi Masalah, and Foto Lampiran",
+        "Webhook Log Table showing timestamp, payload payload_id, http_status (200 OK), processing time, and auto-created ticket link"
+      ]
+    },
+    "activity_log": {
+      "features": [
+        "Audit trail of all administrative and OPD actions: User name, role, action type (Login, Buat Aduan, Disposisi, Update Status, Tambah OPD), Detail Perubahan, IP/Waktu WITA",
+        "Filter by actor, action type, date range"
+      ]
+    }
+  },
+  "image_urls": {
+    "login_hero_bg": "https://images.pexels.com/photos/1532435/pexels-photo-1532435.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "complaint_photos": [
+      {
+        "category": "Infrastruktur/Jalan",
+        "description": "Jalan rusak dan berlubang di poros Sabu Barat",
+        "url": "https://images.unsplash.com/photo-1690950966690-2f46f3d59fe6?crop=entropy&cs=srgb&fm=jpg&q=85"
+      },
+      {
+        "category": "Air Bersih",
+        "description": "Pipa distribusi air bersih bocor di pemukiman",
+        "url": "https://images.unsplash.com/photo-1732115234692-3ee71d5363af?crop=entropy&cs=srgb&fm=jpg&q=85"
+      },
+      {
+        "category": "Lingkungan & Alam",
+        "description": "Pesisir pantai Sabu Raijua NTT",
+        "url": "https://images.pexels.com/photos/34356770/pexels-photo-34356770.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      },
+      {
+        "category": "Fasilitas Publik",
+        "description": "Gedung perkantoran layanan publik daerah",
+        "url": "https://images.pexels.com/photos/41013782/pexels-photo-41013782.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      }
+    ]
+  },
+  "motion_and_interactions": {
+    "transitions": "transition-colors duration-150 ease-in-out, transition-opacity duration-150 ease-in-out",
+    "card_hover": "hover:shadow-md hover:border-slate-300 transition-all duration-200",
+    "table_row_hover": "hover:bg-slate-50/80 transition-colors cursor-pointer",
+    "badge_animations": "pulse effect on 'Baru' status badges to draw administrative attention",
+    "dialog_transitions": "scale and fade-in for modals (Dialog base-ui)",
+    "toasts": "sonner notifications on successful disposisi, update status, and simulated WA message"
+  },
+  "accessibility": {
+    "wcag_level": "AA",
+    "contrast_ratio_minimum": "4.5:1 for all text labels against their respective surface backgrounds",
+    "keyboard_navigation": "Full tab index support on tables, buttons, dropdowns, and modal dialogs",
+    "aria_labels": "Explicit aria-label on icon buttons (search, filter, WhatsApp simulator, notification drawer)",
+    "data_testids": "Strict data-testid naming convention for all key buttons, inputs, tables, status badges, and modals"
+  },
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": {
+    "rules": [
+      "Do NOT use dark gradients or full screen dark mode for public civic dashboards unless toggled. Keep standard view clean Navy on White/Slate.",
+      "Never center-align the app container; keep left-aligned reading order for municipal tables and dashboards.",
+      "Avoid raw generic emojis as icons (no 🤖, 🧠, 💡). Use Lucide-react icons exclusively (e.g. Building2, FileText, CheckCircle2, AlertCircle, MessageSquare).",
+      "Ensure all date representations follow Indonesian convention (e.g., '14 Des 2026 09:15 WITA').",
+      "Support responsive breakpoint for mobile: sidebar toggles into Sheet drawer; tables scroll horizontally with smooth shadow indicators."
+    ]
+  }
+}
